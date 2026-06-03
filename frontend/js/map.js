@@ -57,17 +57,84 @@ const FACILITY_NAME_PATTERNS = [
 ];
 
 const SPECIALIST_KEYWORDS = {
-  Neurologist: ["neurolog", "neurosurg", "brain", "neuro"],
-  Pulmonologist: ["pulmon", "respirat", "chest", "lung", "pulmonary"],
-  Oncologist: ["oncolog", "cancer", "tumor", "tumour", "malignan"],
-  "General Physician": ["general", "family", "internal", "physician"],
+  Neurologist: [
+    "neurolog",
+    "neurosurg",
+    "brain",
+    "neuro"
+  ],
+
+  Pulmonologist: [
+    "pulmon",
+    "respirat",
+    "chest",
+    "lung",
+    "pulmonary"
+  ],
+
+  "Chest & TB Specialist": [
+    "tuberculosis",
+    "tb",
+    "chest",
+    "respiratory",
+    "pulmonary",
+    "lung"
+  ],
+
+  Oncologist: [
+    "oncolog",
+    "cancer",
+    "tumor",
+    "tumour",
+    "malignan"
+  ],
+
+  "General Physician": [
+    "general",
+    "family",
+    "internal",
+    "physician"
+  ]
 };
 
 const SPECIALIST_QUERY_PATTERNS = {
-  Neurologist: ["neurolog", "neuro", "brain", "neurosurg"],
-  Pulmonologist: ["pulmon", "pulmonary", "respirat", "chest", "lung"],
-  Oncologist: ["oncolog", "cancer", "tumou?r", "malignan"],
-  "General Physician": ["general", "family", "internal", "physician"],
+  Neurologist: [
+    "neurolog",
+    "neuro",
+    "brain",
+    "neurosurg"
+  ],
+
+  Pulmonologist: [
+    "pulmon",
+    "pulmonary",
+    "respirat",
+    "chest",
+    "lung"
+  ],
+
+  "Chest & TB Specialist": [
+    "tuberculosis",
+    "tb",
+    "chest",
+    "pulmonary",
+    "respiratory",
+    "lung"
+  ],
+
+  Oncologist: [
+    "oncolog",
+    "cancer",
+    "tumou?r",
+    "malignan"
+  ],
+
+  "General Physician": [
+    "general",
+    "family",
+    "internal",
+    "physician"
+  ]
 };
 
 function normalizeSpecialistValue(value) {

@@ -1,6 +1,16 @@
-backend/venv/
-venv/
+# Python cache
 __pycache__/
 *.pyc
+
+# Virtual environments
+venv/
+backend/venv/
+
+# Environment files
 .env
+
+# macOS
 .DS_Store
+
+# Training datasets
+backend/datasets/

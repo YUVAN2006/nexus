@@ -2,10 +2,10 @@
 
 // Base URL for the Flask backend. If you change the backend host/port,
 // update this value, but keep the /predict/* routes unchanged.
-const API_BASE = "https://neurovision-ai-mj40.onrender.com";
+const API_BASE = "http://127.0.0.1:5000";
 
 // Transparent 1x1 so clearing img src doesn't show broken icon
-const EMPTY_IMG_SRC = "data:image/gif;base64,R0lGOODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const EMPTY_IMG_SRC = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 function $(selector) {
   return document.querySelector(selector);
@@ -30,16 +30,33 @@ function showElement(el, display = "block") {
 function getEndpointForModel(modelKey) {
   if (modelKey === "pneumonia") return "/predict/pneumonia";
   if (modelKey === "lung") return "/predict/lung";
+  if (modelKey === "tuberculosis") return "/predict/tuberculosis";
+
   return "/predict/pneumonia";
 }
 
 // Doctor recommendation mapping
 function getSpecialistForPrediction(prediction) {
   if (!prediction) return "General Physician";
+
   const p = String(prediction).trim().toUpperCase();
-  if (p === "NORMAL") return "General Physician";
-  if (p.includes("PNEUMONIA")) return "Pulmonologist";
-  if (p.includes("BENIGN") || p.includes("MALIGNANT") || p.includes("CANCER")) return "Oncologist";
+
+  if (p === "NORMAL")
+    return "General Physician";
+
+  if (p.includes("PNEUMONIA"))
+    return "Pulmonologist";
+
+  if (p.includes("TUBERCULOSIS"))
+    return "Chest & TB Specialist";
+
+  if (
+    p.includes("BENIGN") ||
+    p.includes("MALIGNANT") ||
+    p.includes("CANCER")
+  )
+    return "Oncologist";
+
   return "General Physician";
 }
 

@@ -12,11 +12,28 @@ CORS(app)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-pneumonia_model = load_model(os.path.join(BASE_DIR, "models", "pneumonia_model.h5"))
-lung_model = load_model(os.path.join(BASE_DIR, "models", "lung_model.h5"))
+# ==========================
+# LOAD MODELS
+# ==========================
+
+pneumonia_model = load_model(
+    os.path.join(BASE_DIR, "models", "pneumonia_model.h5")
+)
+
+lung_model = load_model(
+    os.path.join(BASE_DIR, "models", "lung_model.h5")
+)
+
+tb_model = load_model(
+    os.path.join(BASE_DIR, "models", "tuberculosis_model.keras")
+)
 
 IMG_SIZE = 224
 
+
+# ==========================
+# IMAGE PREPROCESSING
+# ==========================
 
 def preprocess_image(img):
     img_resized = cv2.resize(img, (IMG_SIZE, IMG_SIZE))
@@ -34,10 +51,26 @@ def get_image_from_request():
     try:
         img = np.array(Image.open(file).convert("RGB"))
         return img
-    except:
+    except Exception:
         return None
 
 
+# ==========================
+# HEALTH CHECK
+# ==========================
+
+@app.route("/")
+def home():
+    return jsonify({
+        "status": "healthy",
+        "models_loaded": True,
+        "version": "1.1.0"
+    })
+
+
+# ==========================
+# PNEUMONIA
+# ==========================
 
 @app.route("/predict/pneumonia", methods=["POST"])
 def predict_pneumonia():
@@ -49,7 +82,7 @@ def predict_pneumonia():
 
     img = preprocess_image(img)
 
-    prediction = pneumonia_model.predict(img)[0][0]
+    prediction = pneumonia_model.predict(img, verbose=0)[0][0]
 
     if prediction > 0.5:
         label = "Pneumonia"
@@ -60,9 +93,42 @@ def predict_pneumonia():
 
     return jsonify({
         "prediction": label,
-        "confidence": confidence
+        "confidence": round(confidence, 4)
     })
 
+
+# ==========================
+# TUBERCULOSIS
+# ==========================
+
+@app.route("/predict/tuberculosis", methods=["POST"])
+def predict_tuberculosis():
+
+    img = get_image_from_request()
+
+    if img is None:
+        return jsonify({"error": "Invalid image"}), 400
+
+    img = preprocess_image(img)
+
+    prediction = tb_model.predict(img, verbose=0)[0][0]
+
+    if prediction > 0.5:
+        label = "Tuberculosis"
+        confidence = float(prediction)
+    else:
+        label = "Normal"
+        confidence = float(1 - prediction)
+
+    return jsonify({
+        "prediction": label,
+        "confidence": round(confidence, 4)
+    })
+
+
+# ==========================
+# LUNG CANCER
+# ==========================
 
 @app.route("/predict/lung", methods=["POST"])
 def predict_lung():
@@ -74,16 +140,20 @@ def predict_lung():
 
     img = preprocess_image(img)
 
-    prediction = lung_model.predict(img)
+    prediction = lung_model.predict(img, verbose=0)
 
-    classes = ["BENIGN", "MALIGNANT", "NORMAL"]
+    classes = [
+        "BENIGN",
+        "MALIGNANT",
+        "NORMAL"
+    ]
 
     index = int(np.argmax(prediction))
     confidence = float(np.max(prediction))
 
     return jsonify({
         "prediction": classes[index],
-        "confidence": confidence
+        "confidence": round(confidence, 4)
     })
 
 

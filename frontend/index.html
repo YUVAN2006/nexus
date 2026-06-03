@@ -50,7 +50,9 @@
     <header class="topbar">
       <div>
         <h1 class="page-title">AI Radiology Platform</h1>
-        <p class="page-subtitle">Unified pneumonia and lung cancer triage in a single interface.</p>
+        <p class="page-subtitle">
+          Unified Pneumonia, Tuberculosis and Lung Cancer detection in a single AI platform.
+        </p>
       </div>
       <div class="topbar-actions">
         <a href="upload.html" class="btn btn-primary">New Scan</a>
@@ -62,12 +64,11 @@
       <div class="card hero-card glass">
         <h2 class="card-title">Realtime AI-Assisted Triage</h2>
         <p class="card-body-text">
-          Upload CT or X-ray studies, select the appropriate AI model, and receive explainable predictions with
-          calibrated confidence scores for thoracic findings.
+          Upload CT or X-ray studies, select Pneumonia, Tuberculosis or Lung Cancer analysis, and receive explainable AI predictions with confidence scores and specialist recommendations.
         </p>
         <ul class="hero-list">
 
-          <li><span class="pill pill-info"></span> Pneumonia & lung cancer probability estimates</li>
+          <li><span class="pill pill-info"></span> Pneumonia, Tuberculosis & Lung Cancer detection</li>
           <li><span class="pill pill-warning"></span> Location‑aware specialist and hospital routing</li>
         </ul>
         <div class="hero-cta-row">
@@ -97,29 +98,47 @@
           </div>
           <div class="mini-metric">
             <span class="mini-label">Models</span>
-            <span class="mini-value">2</span>
+            <span class="mini-value">3</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="grid grid-2 dashboard-glance">
+    <section class="grid grid-3 dashboard-glance">
+
       <div class="card glass stat-card">
         <h3 class="card-title">Pneumonia</h3>
-        <p class="card-body-text">Chest X‑ray classifier tuned for ED triage and inpatient monitoring.</p>
+        <p class="card-body-text">
+          Chest X-ray classifier tuned for ED triage and inpatient monitoring.
+        </p>
         <div class="stat-row">
           <span>Last case</span>
           <span class="stat-value">Normal · 88%</span>
         </div>
       </div>
+
+      <div class="card glass stat-card">
+        <h3 class="card-title">Tuberculosis</h3>
+        <p class="card-body-text">
+          AI-powered chest X-ray screening for early tuberculosis detection and specialist referral.
+        </p>
+        <div class="stat-row">
+          <span>Last case</span>
+          <span class="stat-value">TB · 97%</span>
+        </div>
+      </div>
+
       <div class="card glass stat-card">
         <h3 class="card-title">Lung Cancer</h3>
-        <p class="card-body-text">Three‑class CT model for benign, malignant, and normal lung findings.</p>
+        <p class="card-body-text">
+          Three-class CT model for benign, malignant and normal lung findings.
+        </p>
         <div class="stat-row">
           <span>Last case</span>
           <span class="stat-value">Benign · 81%</span>
         </div>
       </div>
+
     </section>
 
     <section class="card glass map-preview-section">
