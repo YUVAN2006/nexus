@@ -8,8 +8,10 @@ import os
 from keras.models import load_model
 
 app = Flask(__name__)
-CORS(app)
-
+CORS(
+    app,
+    resources={r"/*": {"origins": "*"}}
+)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ==========================
